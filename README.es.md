@@ -1,0 +1,32 @@
+# Expense Tracker
+
+[English](README.md) · [Español](README.es.md)
+
+Los gastos de un viaje terminan repartidos entre tickets de papel, el resumen de la tarjeta y una nota del teléfono que nadie actualiza. Expense Tracker da a cada viaje o etapa un solo lugar para cargar gastos y ver totales y rankings por categoría al instante. Está pensado para viajeros y grupos chicos que necesitan control multimoneda y opcionalmente compartirlo sin armar un backend. Cargás los gastos a mano o subís una captura para que Tesseract.js los detecte por OCR, revisás las filas en un modal y cambiás entre varios trackers con cotizaciones configurables. El resultado es un solo `index.html` con localStorage, sincronización opcional con JSONBin y respaldo/importación en JSON.
+
+## Funcionalidades
+
+- **Multi-tracker**: varios trackers en paralelo, con uno activo a la vez.
+- **Multi-moneda**: BRL / ARS / USD con cotizaciones configurables y una moneda principal para el hero.
+- **OCR**: subís una captura o foto de movimientos; Tesseract.js detecta renglones que revisás antes de importar.
+- **Hero y ranking**: total en la moneda principal, desglose por otras monedas, cantidad de movimientos y ranking de categorías.
+- **Nube opcional**: sincronización con JSONBin con tu Bin ID y API key. Sin configuración, todo queda local.
+- **Respaldo**: exportá e importá todos los trackers en un archivo JSON.
+
+## Cómo usarlo
+
+Abrí `index.html` con doble clic o servilo local:
+
+```bash
+python3 -m http.server
+# http://localhost:8000
+```
+
+1. Creá un tracker y elegí su moneda principal.
+2. Cargá gastos a mano o subí una captura para OCR.
+3. Revisá totales y ranking; ajustá cotizaciones en Ajustes.
+4. Opcionalmente configurá JSONBin para sincronizar, o descargá el respaldo JSON.
+
+> El OCR carga Tesseract.js desde CDN con idiomas español y portugués, así que el primer uso necesita internet.
+
+[Read in English](README.md)
