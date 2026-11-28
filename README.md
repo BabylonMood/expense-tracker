@@ -1,47 +1,32 @@
 # Expense Tracker
 
-Tracker de gastos en un solo archivo (`index.html`), pensado para un viaje:
-cargás los gastos a mano o los importás desde una captura de pantalla (OCR),
-y ves totales, ranking de categorías y estadísticas por tracker.
+[English](README.md) · [Español](README.es.md)
 
-Corre 100% en el navegador y guarda todo en `localStorage` (con sincronización
-en la nube **opcional** vía JSONBin).
+Trip expenses end up split between paper receipts, card statements and a phone note nobody updates. Expense Tracker gives each trip or stage one place to record spending and see totals and category rankings instantly. It is for travelers and small groups that need multi-currency control and optional sharing without setting up a backend. You enter expenses by hand or upload a screenshot for Tesseract.js OCR, review detected rows in a modal, and switch between multiple trackers with configurable exchange rates. The result is a single `index.html` using localStorage, optional JSONBin sync and JSON backup/import.
 
-## Funcionalidades
+## Features
 
-- **Multi-tracker**: varios trackers en paralelo (un viaje, una etapa, etc.),
-  con uno activo a la vez.
-- **Multi-moneda**: BRL / ARS / USD, con cotizaciones configurables
-  (`1 R$ = ? ARS`, `1 USD = ? R$`) y una moneda principal para el hero.
-- **OCR**: subís una captura o foto de tus movimientos (extractos de ARQ,
-  bancos, tarjetas) y [Tesseract.js](https://tesseract.io/) detecta los
-  renglones. Después los revisás en un modal (importe, categoría, lugar,
-  nota, split) y elegís cuáles importar.
-- **Hero y ranking**: total en la moneda principal, desglose por otras
-  monedas, cantidad de movimientos y ranking de categorías.
-- **Nube opcional**: sincronización con JSONBin (Bin ID + API key propias).
-  Si no configurás nada, queda solo local.
-- **Respaldo**: export/import de todos los trackers en un archivo JSON.
+- **Multi-tracker** — several trackers in parallel, one active at a time.
+- **Multi-currency** — BRL / ARS / USD with configurable rates and a main currency for the hero.
+- **OCR** — upload a screenshot or photo of a statement; Tesseract.js detects rows, which you review and confirm before importing.
+- **Hero and ranking** — total in the main currency, breakdown by other currencies, entry count and category ranking.
+- **Optional cloud** — JSONBin sync with your own Bin ID and API key. Without configuration, everything stays local.
+- **Backup** — export and import all trackers as a single JSON file.
 
-## Cómo usarlo
+## Usage
 
-Abrí `index.html` con doble clic o servilo local:
+Open `index.html` with a double click or serve it locally:
 
 ```bash
 python3 -m http.server
 # http://localhost:8000
 ```
 
-1. Creá un tracker y elegí su moneda principal.
-2. Cargá gastos a mano o subí una captura para el OCR.
-3. Revisá el ranking y los totales; ajustá cotizaciones en Ajustes.
-4. (Opcional) Configurá JSONBin para sincronizar; o descargá el respaldo JSON.
+1. Create a tracker and choose its main currency.
+2. Add expenses manually or upload a screenshot for OCR.
+3. Review totals and rankings; adjust exchange rates in Settings.
+4. Optionally configure JSONBin to sync, or download the JSON backup.
 
-> El OCR carga Tesseract.js desde CDN con los idiomas español y portugués, así
-> que la primera vez necesita conexión a internet.
+> OCR loads Tesseract.js from a CDN with Spanish and Portuguese languages, so the first run needs an internet connection.
 
-## Archivos
-
-| Archivo | Qué hace |
-|---|---|
-| `index.html` | Toda la app: estructura, estilos y lógica |
+[Leer en español](README.es.md)
