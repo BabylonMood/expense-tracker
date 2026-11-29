@@ -147,6 +147,14 @@ section[hidden]{display:none;}
 .dash-kpi .num{ font-family:'Space Mono', monospace; font-size:22px; font-weight:600; color:var(--ocean); }
 .dash-kpi.coral .num{ color:var(--coral); }
 .dash-kpi .label{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); }
+.avg-blocks{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+.avg-block{ border:1.5px dashed var(--ink); border-radius:var(--radius); padding:12px; background:var(--paper); }
+.avg-block-head{ font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:-.01em; margin-bottom:8px; }
+.avg-block-row{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:13px; }
+.avg-block-row .avg-num{ font-family:'Archivo Black',sans-serif; font-size:22px; color:var(--coral); }
+.avg-block-row.small{ font-size:12px; color:var(--ink-soft); margin-top:5px; }
+.avg-block-row.small b{ color:var(--ink); }
+.avg-note{ font-size:11px; color:var(--ink-soft); margin:8px 0 0; }
 .chart-row{ display:flex; align-items:center; gap:8px; font-size:12.5px; margin-bottom:7px; }
 .chart-label{ flex:0 0 130px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .chart-track{ flex:1; height:10px; background:var(--line); border-radius:6px; overflow:hidden; }
@@ -698,6 +706,20 @@ section[hidden]{display:none;}
         <div class="dash-kpi"><div class="num" id="dashAvgDay">$ 0</div><div class="label">Promedio/día</div></div>
         <div class="dash-kpi"><div class="num" id="dashAvgMonth">$ 0</div><div class="label">Promedio/mes</div></div>
       </div>
+      <div class="avg-blocks">
+        <div class="avg-block">
+          <div class="avg-block-head">Bloque 1 — gasto por día</div>
+          <div class="avg-block-row"><span class="avg-num" id="avgBlock1Day">$ 0</span><span>por día</span></div>
+          <div class="avg-block-row small">Total gastado en el viaje: <b id="avgBlock1Total">$ 0</b></div>
+          <p class="avg-note" id="avgBlock1Note"></p>
+        </div>
+        <div class="avg-block">
+          <div class="avg-block-head">Bloque 2 — gasto por día</div>
+          <div class="avg-block-row"><span class="avg-num" id="avgBlock2Day">$ 0</span><span>por día</span></div>
+          <div class="avg-block-row small">Total del bloque: <b id="avgBlock2Total">$ 0</b></div>
+          <p class="avg-note" id="avgBlock2Note"></p>
+        </div>
+      </div>
       <p class="section-hint">Promedio = gastos contados ÷ días viajados (según las fechas de los lugares). Dejan afuera los gastos generales (vuelos, seguro, etc.) y las categorías excluidas en Configuración. <span id="dashAvgDetail"></span></p>
     </div>
 
@@ -751,8 +773,12 @@ section[hidden]{display:none;}
           <div class="setting-input"><select id="setPrimaryCurrency"></select></div>
         </div>
         <div class="setting-row">
-          <div class="setting-label">Excluir del promedio<small>Categorías que no se cuentan</small></div>
+          <div class="setting-label">Bloque 1 — excluir<small>Categorías que no se cuentan en el primer promedio</small></div>
           <div class="setting-input"><select id="setAvgExcluded" multiple style="height:80px;"></select></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">Bloque 2 — excluir también<small>Se suman a las del bloque 1 en el segundo promedio</small></div>
+          <div class="setting-input"><select id="setAvgExcludedExtra" multiple style="height:80px;"></select></div>
         </div>
       </div>
 
@@ -931,6 +957,8 @@ const ACTIVE_KEY = 'expense-active-tracker';
 const DEFAULT_CATEGORIES = ['Vuelos','Alojamiento','Comida y bebida','Transporte','Actividades y tours','Compras','Otros'];
 const DEFAULT_CURRENCIES = [{code:'BRL',symbol:'R$'},{code:'ARS',symbol:'$'},{code:'USD',symbol:'US$'}];
 const DEFAULT_AVG_EXCLUDED = ['Alojamiento','Vuelos','Transporte'];
+const DEFAULT_AVG_EXCLUDED_EXTRA = ['Rolé','Cosas necesarias'];
+const normCat = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 
 const SEED_PLACES = [
   {id:'rio-de-janeiro', name:'Rio de Janeiro', region:'RJ', inItinerary:true, start:'2025-11-02', end:'2025-11-05', order:1, lat:-22.9068, lon:-43.1729},
@@ -1092,6 +1120,7 @@ function defaultTracker(name, primaryCurrency, startDate){
     categories: [...DEFAULT_CATEGORIES],
     currencies: [...DEFAULT_CURRENCIES],
     avgExcluded: [...DEFAULT_AVG_EXCLUDED],
+    avgExcludedExtra: [...DEFAULT_AVG_EXCLUDED_EXTRA],
     rates: { brlArs: 320, usdBrl: 5.14 },
     places: [],
     expenses: []
@@ -1123,12 +1152,17 @@ function loadData(){
     const raw = localStorage.getItem(STORAGE_KEY);
     if(raw){
       trackers = JSON.parse(raw);
-      // migración: asegurar que transporte/vuelos/alojamiento estén excluidos del promedio
+      // migración: asegurar exclusiones del bloque 1 y del bloque 2 sin tocar los gastos
       trackers.forEach(t2 => {
         if(!Array.isArray(t2.avgExcluded)) t2.avgExcluded = [];
         ['Alojamiento','Vuelos','Transporte'].forEach(cat => {
           if((t2.categories||[]).includes(cat) && !t2.avgExcluded.includes(cat)) t2.avgExcluded.push(cat);
         });
+        if(!Array.isArray(t2.avgExcludedExtra)){
+          t2.avgExcludedExtra = (t2.categories||[]).filter(c =>
+            DEFAULT_AVG_EXCLUDED_EXTRA.some(d => normCat(c) === normCat(d))
+          );
+        }
       });
     } else {
       const migrated = migrateOldData();
@@ -1675,6 +1709,9 @@ function renameCategory(oldName, newName){
     if((tr.avgExcluded||[]).includes(oldName)){
       tr.avgExcluded = [...new Set(tr.avgExcluded.map(c => c === oldName ? newName : c))];
     }
+    if((tr.avgExcludedExtra||[]).includes(oldName)){
+      tr.avgExcludedExtra = [...new Set(tr.avgExcludedExtra.map(c => c === oldName ? newName : c))];
+    }
     (tr.expenses||[]).forEach(e => {
       if(e.category === oldName){ e.category = newName; updated++; }
     });
@@ -1886,6 +1923,21 @@ function renderDashboard(){
   document.getElementById('dashAvgMonth').textContent = fmtCur(fromMain(avgMain/monthsElapsed, cur, tr), cur, tr);
   document.getElementById('dashAvgDetail').textContent = `Se cuentan ${fmtCur(fromMain(avgMain,cur,tr),cur,tr)} en ${dayNum} ${dayNum === 1 ? 'día viajado' : 'días viajados'}.`;
 
+  const extraCats = tr.avgExcludedExtra || [];
+  const block2Main = list.reduce((s,e) =>
+    s + (isAverageExpense(e, tr) && !extraCats.includes(e.category)
+      ? toMain(e.amount, e.currency||mc, tr) : 0), 0);
+  const noteFor = cats => {
+    const names = [...new Set(cats)];
+    return names.length ? 'Sin: ' + names.join(', ') + '.' : 'Sin exclusiones de categoría.';
+  };
+  document.getElementById('avgBlock1Day').textContent = fmtCur(fromMain(avgMain/dayNum, cur, tr), cur, tr);
+  document.getElementById('avgBlock1Total').textContent = fmtCur(fromMain(totalMain, cur, tr), cur, tr);
+  document.getElementById('avgBlock1Note').textContent = noteFor(tr.avgExcluded||[]) + ' Tampoco se cuentan gastos generales.';
+  document.getElementById('avgBlock2Day').textContent = fmtCur(fromMain(block2Main/dayNum, cur, tr), cur, tr);
+  document.getElementById('avgBlock2Total').textContent = fmtCur(fromMain(block2Main, cur, tr), cur, tr);
+  document.getElementById('avgBlock2Note').textContent = noteFor([...(tr.avgExcluded||[]), ...extraCats]) + ' Tampoco se cuentan gastos generales.';
+
   const placeTotals = {}, catTotals = {};
   list.forEach(e => {
     const pid = dashPlaceId(e, tr);
@@ -1955,6 +2007,9 @@ function renderSettings(){
 
   const avgSel = document.getElementById('setAvgExcluded');
   avgSel.innerHTML = tr.categories.map(c=>`<option value="${c}" ${(tr.avgExcluded||[]).includes(c)?'selected':''}>${c}</option>`).join('');
+
+  const avgExtraSel = document.getElementById('setAvgExcludedExtra');
+  avgExtraSel.innerHTML = tr.categories.map(c=>`<option value="${c}" ${(tr.avgExcludedExtra||[]).includes(c)?'selected':''}>${c}</option>`).join('');
 
   const catList = document.getElementById('categoriesList');
   catList.innerHTML = tr.categories.map((c,i) => `
@@ -2712,6 +2767,11 @@ document.getElementById('setAvgExcluded').addEventListener('change', e => {
   tr.avgExcluded = Array.from(e.target.selectedOptions).map(o=>o.value);
   renderAll(); saveAll();
 });
+document.getElementById('setAvgExcludedExtra').addEventListener('change', e => {
+  const tr = t(); if(!tr) return;
+  tr.avgExcludedExtra = Array.from(e.target.selectedOptions).map(o=>o.value);
+  renderAll(); saveAll();
+});
 
 document.getElementById('categoriesList').addEventListener('change', e => {
   const tr = t(); if(!tr) return;
@@ -2739,6 +2799,7 @@ document.getElementById('categoriesList').addEventListener('click', e => {
     }
     tr.categories.splice(idx, 1);
     tr.avgExcluded = (tr.avgExcluded||[]).filter(c => tr.categories.includes(c));
+    tr.avgExcludedExtra = (tr.avgExcludedExtra||[]).filter(c => tr.categories.includes(c));
     renderAll(); saveAll();
   }
 });
