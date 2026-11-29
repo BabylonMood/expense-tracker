@@ -161,12 +161,18 @@ section[hidden]{display:none;}
 .chart-fill{ height:100%; background:var(--ocean); border-radius:6px; transition:width .2s; }
 .chart-fill.alt{ background:var(--coral); }
 .chart-amt{ flex:0 0 95px; text-align:right; font-family:'Space Mono', monospace; font-size:12px; }
-.matrix-wrap{ overflow-x:auto; }
-.matrix-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
-.matrix-table th, .matrix-table td{ padding:8px 9px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
-.matrix-table th:first-child, .matrix-table td:first-child{ text-align:left; }
-.matrix-table thead th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); }
-.matrix-table tfoot td{ font-weight:700; border-top:1px solid var(--line-strong); border-bottom:none; }
+.matrix-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+.matrix-card{ border:2px solid var(--ink); border-radius:var(--radius); box-shadow:2px 2px 0 var(--ink); background:var(--paper); padding:12px; }
+.matrix-card-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:1.5px dashed var(--line-strong); padding-bottom:8px; margin-bottom:8px; }
+.matrix-card-name{ font-family:'Archivo Black',sans-serif; font-size:12.5px; }
+.matrix-card-total{ font-family:'Space Mono',monospace; font-weight:700; color:var(--coral); white-space:nowrap; font-size:12px; }
+.matrix-cat{ margin-bottom:8px; }
+.matrix-cat-top{ display:flex; justify-content:space-between; gap:8px; font-size:11px; color:var(--ink-soft); }
+.matrix-cat-top span:last-child{ white-space:nowrap; }
+.matrix-cat-track{ height:8px; border:1.5px solid var(--ink); border-radius:2px; background:var(--sand-light); overflow:hidden; margin-top:3px; }
+.matrix-cat-fill{ height:100%; background:var(--ocean); }
+.matrix-cat-fill.alt{ background:var(--coral); }
+.matrix-empty{ font-size:11px; color:var(--ink-soft); }
 
 /* ---------- ITINERARY TIMELINE ---------- */
 .timeline{ position:relative; margin-top:8px; }
@@ -730,12 +736,6 @@ section[hidden]{display:none;}
     </div>
 
     <div class="card" style="margin-top:16px;">
-      <p class="section-title">Gráfico por lugar</p>
-      <p class="section-hint">Solo los lugares con gastos cargados, según los filtros elegidos.</p>
-      <div id="dashPlaceChart"></div>
-    </div>
-
-    <div class="card" style="margin-top:16px;">
       <p class="section-title">Ranking de gasto por lugar</p>
       <p class="section-hint">Según los filtros elegidos, de mayor a menor.</p>
       <div id="rankingBars"></div>
@@ -743,8 +743,8 @@ section[hidden]{display:none;}
 
     <div class="card" style="margin-top:16px;">
       <p class="section-title">Dónde se gastó, por lugar y categoría</p>
-      <p class="section-hint">Cruce de todos los lugares con todas las categorías, en la moneda elegida.</p>
-      <div class="matrix-wrap" id="dashMatrix"></div>
+      <p class="section-hint">Cada lugar con sus categorías y montos, en la moneda elegida.</p>
+      <div class="matrix-grid" id="dashMatrix"></div>
     </div>
   </section>
 
@@ -1960,16 +1960,7 @@ function renderDashboard(){
   Object.assign(catAmounts, catTotals);
   dashChart('dashCategoryChart', catAmounts, tr, cur, false);
 
-  // Solo lugares con gastos cargados
-  const placeChartLabels = {};
-  (tr.places||[]).forEach(p => placeChartLabels[p.id] = p.name);
-  placeChartLabels.general = 'General';
-  const placeChartAmounts = Object.fromEntries(Object.entries(placeTotals)
-    .filter(([,amt]) => amt > 0)
-    .map(([id,amt]) => [placeChartLabels[id] || dashPlaceName(id, tr), amt]));
-  dashChart('dashPlaceChart', placeChartAmounts, tr, cur, true);
-
-  // Matriz lugar x categoría
+  // Lugar x categoría en tarjetas visuales
   const matrixWrap = document.getElementById('dashMatrix');
   if(!list.length){
     matrixWrap.innerHTML = '<div class="empty-state">No hay gastos para estos filtros.</div>';
@@ -1977,22 +1968,34 @@ function renderDashboard(){
     const catCols = cats.filter(c => catTotals[c] || c === document.getElementById('dashCategory').value);
     const placeRows = (tr.places||[]).filter(p => placeTotals[p.id] || p.id === document.getElementById('dashPlace').value)
       .map(p => ({id:p.id, name:p.name}));
-    if(placeTotals.general || document.getElementById('dashPlace').value === 'general') placeRows.push({id:'general', name:'General'});
-    const cellTotals = {};
-    let head = '<tr><th>Lugar</th>' + catCols.map(c => `<th>${esc(c)}</th>`).join('') + '<th>Total</th></tr>';
-    let body = placeRows.map(p => {
-      let rowTotal = 0;
-      const cells = catCols.map(c => {
+    if((placeTotals.general || document.getElementById('dashPlace').value === 'general') && !placeRows.some(p => p.id === 'general')){
+      placeRows.push({id:'general', name:'General'});
+    }
+    const data = {};
+    placeRows.forEach(p => {
+      data[p.id] = {};
+      catCols.forEach(c => {
         const amt = list.filter(e => dashPlaceId(e,tr) === p.id && (e.category||'Otros') === c)
           .reduce((s,e) => s + toMain(e.amount, e.currency||mc, tr), 0);
-        rowTotal += amt;
-        cellTotals[c] = (cellTotals[c]||0) + amt;
-        return `<td>${amt ? fmtCur(fromMain(amt,cur,tr),cur,tr) : '·'}</td>`;
-      }).join('');
-      return `<tr><td>${esc(p.name)}</td>${cells}<td>${fmtCur(fromMain(rowTotal,cur,tr),cur,tr)}</td></tr>`;
+        if(amt > 0) data[p.id][c] = amt;
+      });
+    });
+    matrixWrap.innerHTML = placeRows.map(p => {
+      const entries = Object.entries(data[p.id]).sort((a,b) => b[1]-a[1]);
+      const max = Math.max(1, ...entries.map(e => e[1]));
+      const total = entries.reduce((s,e) => s + e[1], 0);
+      return `<div class="matrix-card">
+        <div class="matrix-card-head">
+          <span class="matrix-card-name">${esc(p.name)}</span>
+          <span class="matrix-card-total">${fmtCur(fromMain(total,cur,tr),cur,tr)}</span>
+        </div>
+        ${entries.length ? entries.map(([cat,amt],i) => `
+          <div class="matrix-cat">
+            <div class="matrix-cat-top"><span>${esc(cat)}</span><span>${fmtCur(fromMain(amt,cur,tr),cur,tr)}</span></div>
+            <div class="matrix-cat-track"><div class="matrix-cat-fill${i % 2 ? ' alt' : ''}" style="width:${(amt/max*100).toFixed(0)}%"></div></div>
+          </div>`).join('') : '<div class="matrix-empty">Sin gastos con estos filtros.</div>'}
+      </div>`;
     }).join('');
-    const colTotals = catCols.map(c => `<td>${fmtCur(fromMain(cellTotals[c]||0,cur,tr),cur,tr)}</td>`).join('');
-    matrixWrap.innerHTML = `<table class="matrix-table"><thead>${head}</thead><tbody>${body}</tbody><tfoot><tr><td>Total</td>${colTotals}<td>${fmtCur(fromMain(totalMain,cur,tr),cur,tr)}</td></tr></tfoot></table>`;
   }
 }
 
