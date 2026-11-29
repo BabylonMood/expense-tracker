@@ -5,35 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Expense Tracker</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap');
 
 :root{
-  --bg: #eef2ec;
-  --paper: #fbf9f3;
-  --ink: #16302b;
-  --ink-soft: #45564f;
-  --ocean: #0e5c68;
-  --ocean-deep: #0a4149;
-  --coral: #e8542a;
-  --coral-soft: #f7d9ce;
-  --sand: #cdb886;
-  --sand-light: #e8dfc6;
-  --line: rgba(22,48,43,0.14);
-  --line-strong: rgba(22,48,43,0.28);
-  --radius: 14px;
-  --green: #2d8a4e;
-  --green-soft: #d4edda;
+  --bg: #f1e8d5;
+  --paper: #fffaf0;
+  --ink: #12100e;
+  --ink-soft: #5b5147;
+  --ocean: #7b1424;
+  --ocean-deep: #4a0b16;
+  --coral: #b5122d;
+  --coral-soft: #f2dce0;
+  --sand: #b9a37f;
+  --sand-light: #e7dcc3;
+  --line: rgba(18,16,14,0.2);
+  --line-strong: rgba(18,16,14,0.45);
+  --radius: 4px;
+  --green: #7b1424;
+  --green-soft: #f2dce0;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
-  font-family:'Inter', sans-serif;
+  font-family:'Space Mono', monospace;
   color:var(--ink);
   background:var(--bg);
   -webkit-font-smoothing:antialiased;
 }
 .app{ max-width:960px; margin:0 auto; padding:28px 20px 60px; }
-.mono{font-family:'IBM Plex Mono', monospace;}
+.mono{font-family:'Space Mono', monospace;}
 
 /* ---------- TRACKER BAR ---------- */
 .tracker-bar{
@@ -42,15 +42,15 @@ body{
 .tracker-selector{
   display:flex; align-items:center; gap:6px; background:var(--paper);
   border:1px solid var(--line); border-radius:30px; padding:4px 6px 4px 14px;
-  font-family:'IBM Plex Mono', monospace; font-size:13px; flex:1; min-width:200px;
+  font-family:'Space Mono', monospace; font-size:13px; flex:1; min-width:200px;
 }
 .tracker-selector select{
-  border:none; background:none; font-family:'IBM Plex Mono', monospace;
+  border:none; background:none; font-family:'Space Mono', monospace;
   font-size:13px; font-weight:600; color:var(--coral); cursor:pointer;
   flex:1; min-width:0; outline:none;
 }
 .tracker-bar-btn{
-  font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600;
+  font-family:'Space Mono', monospace; font-size:12px; font-weight:600;
   border:none; border-radius:20px; padding:8px 14px; cursor:pointer; white-space:nowrap;
 }
 .tracker-bar-btn.primary{ background:var(--ocean); color:#fff; }
@@ -62,36 +62,35 @@ body{
 /* ---------- HERO ---------- */
 .hero{
   position:relative; border-radius:20px; padding:32px 28px;
-  background:linear-gradient(160deg, var(--ocean) 0%, var(--ocean-deep) 100%);
-  color:#f2f6f3; overflow:hidden; isolation:isolate;
+  background:linear-gradient(135deg, var(--ink) 0%, var(--ocean-deep) 100%);
+  color:#fffaf0; overflow:hidden; isolation:isolate;
 }
 .hero::after{
   content:""; position:absolute; right:-60px; top:-60px; width:260px; height:260px;
-  border-radius:50%; background:radial-gradient(circle, rgba(232,84,42,0.35), transparent 70%); z-index:-1;
+  border-radius:50%; background:radial-gradient(circle, rgba(181,18,45,0.55), transparent 70%); z-index:-1;
 }
 .hero-eyebrow{
-  font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+  font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
   color:var(--coral-soft); margin:0 0 6px;
 }
 .hero-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
-.hero h1{ font-family:'Fraunces', serif; font-weight:600; font-size:clamp(28px, 5vw, 40px); margin:0 0 4px; line-height:1.05; }
-.hero-sub{ margin:0 0 6px; color:rgba(242,246,243,0.75); font-size:14.5px; }
+.hero h1{ font-family:'Archivo Black', sans-serif; font-weight:600; font-size:clamp(28px, 5vw, 40px); margin:0 0 4px; line-height:1.05; }
 .hero-now{
   display:inline-block; margin:4px 0 18px; padding:5px 12px; border-radius:20px;
   background:rgba(247,217,206,0.16); border:1px solid rgba(247,217,206,0.4);
-  font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--coral-soft);
+  font-family:'Space Mono', monospace; font-size:12px; color:var(--coral-soft);
 }
 .hero-totals{ text-align:right; }
-.hero-totals .big{ font-family:'IBM Plex Mono', monospace; font-size:28px; font-weight:600; color:#fff; }
-.hero-totals .small{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:rgba(242,246,243,0.65); margin-top:2px; }
-.hero-stats{ display:flex; flex-wrap:wrap; gap:28px; border-top:1px solid rgba(242,246,243,0.18); padding-top:18px; }
-.hero-stat .num{ font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; color:#fff; }
-.hero-stat .label{ font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(242,246,243,0.6); margin-top:2px; }
+.hero-totals .big{ font-family:'Space Mono', monospace; font-size:28px; font-weight:600; color:#fff; }
+.hero-totals .small{ font-family:'Space Mono', monospace; font-size:12.5px; color:rgba(255,250,240,0.65); margin-top:2px; }
+.hero-stats{ display:flex; flex-wrap:wrap; gap:28px; border-top:1px solid rgba(255,250,240,0.18); padding-top:18px; }
+.hero-stat .num{ font-family:'Space Mono', monospace; font-size:22px; font-weight:600; color:#fff; }
+.hero-stat .label{ font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,250,240,0.6); margin-top:2px; }
 
 /* ---------- TABS ---------- */
 .tabs{ display:flex; gap:6px; margin:26px 0 20px; border-bottom:1px solid var(--line-strong); overflow-x:auto; }
 .tab-btn{
-  font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.04em; background:none; border:none;
+  font-family:'Space Mono', monospace; font-size:13px; letter-spacing:0.04em; background:none; border:none;
   padding:10px 4px; margin-right:22px; cursor:pointer; color:var(--ink-soft); position:relative; top:1px;
   white-space:nowrap;
 }
@@ -100,7 +99,7 @@ section[hidden]{display:none;}
 
 /* ---------- CARDS ---------- */
 .card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
-.section-title{ font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin:0 0 4px; }
+.section-title{ font-family:'Archivo Black', sans-serif; font-size:19px; font-weight:600; margin:0 0 4px; }
 .section-hint{ font-size:13px; color:var(--ink-soft); margin:0 0 16px; }
 
 /* ---------- RANKING BAR ---------- */
@@ -108,7 +107,7 @@ section[hidden]{display:none;}
 .bar-label{ flex:0 0 120px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .bar-track{ flex:1; height:7px; background:var(--line); border-radius:6px; overflow:hidden; }
 .bar-fill{ height:100%; background:var(--coral); border-radius:6px; }
-.bar-amt{ flex:0 0 auto; font-family:'IBM Plex Mono', monospace; font-size:12px; }
+.bar-amt{ flex:0 0 auto; font-family:'Space Mono', monospace; font-size:12px; }
 
 /* ---------- SETTINGS GEAR ---------- */
 .gear-btn{
@@ -121,31 +120,31 @@ section[hidden]{display:none;}
 .settings-modal{ max-width:640px; padding:0; }
 .settings-modal .settings-card{ padding:22px; border:none; }
 .settings-head{ display:flex; align-items:center; justify-content:space-between; padding:16px 22px; border-bottom:1px solid var(--line); }
-.settings-head h3{ font-family:'Fraunces',serif; font-size:20px; margin:0; }
+.settings-head h3{ font-family:'Archivo Black', sans-serif; font-size:20px; margin:0; }
 .settings-close{ background:none; border:none; font-size:22px; line-height:1; color:var(--ink-soft); cursor:pointer; }
 
 /* ---------- ROUTE ---------- */
 .route-stats{ display:flex; flex-wrap:wrap; gap:24px; margin-bottom:14px; }
-.route-stat .num{ font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:600; color:var(--ocean); }
+.route-stat .num{ font-family:'Space Mono', monospace; font-size:22px; font-weight:600; color:var(--ocean); }
 .route-stat .label{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); }
 .route-leg{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; }
 .route-leg:last-child{ border-bottom:none; }
-.route-leg .km{ font-family:'IBM Plex Mono',monospace; color:var(--coral); font-weight:600; }
+.route-leg .km{ font-family:'Space Mono', monospace; color:var(--coral); font-weight:600; }
 .place-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; }
 .place-row:last-child{ border-bottom:none; }
 .place-row .place-name{ font-weight:600; flex:1; min-width:150px; }
 .place-row .place-tag{ font-size:10.5px; padding:2px 8px; border-radius:10px; background:var(--sand-light); color:var(--ink-soft); }
 .place-row .place-tag.itin{ background:var(--coral-soft); color:var(--coral); }
-.place-row .place-spend{ font-family:'IBM Plex Mono',monospace; }
+.place-row .place-spend{ font-family:'Space Mono', monospace; }
 .place-detail-btn{ background:none; border:none; color:var(--ocean); cursor:pointer; font-size:12px; text-decoration:underline; }
-.trip-details summary{ cursor:pointer; font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+.trip-details summary{ cursor:pointer; font-family:'Archivo Black', sans-serif; font-size:19px; font-weight:600; }
 .trip-details[open] summary{ margin-bottom:12px; }
 
 /* ---------- DASHBOARD ---------- */
 .dash-filters{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:16px; }
 .dash-filters .field{ margin:0; }
 .dash-kpis{ display:flex; flex-wrap:wrap; gap:24px; margin-bottom:18px; }
-.dash-kpi .num{ font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:600; color:var(--ocean); }
+.dash-kpi .num{ font-family:'Space Mono', monospace; font-size:22px; font-weight:600; color:var(--ocean); }
 .dash-kpi.coral .num{ color:var(--coral); }
 .dash-kpi .label{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); }
 .chart-row{ display:flex; align-items:center; gap:8px; font-size:12.5px; margin-bottom:7px; }
@@ -153,7 +152,7 @@ section[hidden]{display:none;}
 .chart-track{ flex:1; height:10px; background:var(--line); border-radius:6px; overflow:hidden; }
 .chart-fill{ height:100%; background:var(--ocean); border-radius:6px; transition:width .2s; }
 .chart-fill.alt{ background:var(--coral); }
-.chart-amt{ flex:0 0 95px; text-align:right; font-family:'IBM Plex Mono',monospace; font-size:12px; }
+.chart-amt{ flex:0 0 95px; text-align:right; font-family:'Space Mono', monospace; font-size:12px; }
 .matrix-wrap{ overflow-x:auto; }
 .matrix-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
 .matrix-table th, .matrix-table td{ padding:8px 9px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
@@ -167,7 +166,7 @@ section[hidden]{display:none;}
 .stop{ position:relative; display:flex; gap:16px; padding:14px 0; }
 .stop-mark{
   flex:0 0 auto; width:36px; height:36px; border-radius:50%; background:var(--ocean); color:#fff;
-  display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:13px;
+  display:flex; align-items:center; justify-content:center; font-family:'Space Mono', monospace; font-size:13px;
   font-weight:600; z-index:1; border:3px solid var(--bg);
 }
 .stop.current .stop-mark{ background:var(--coral); box-shadow:0 0 0 4px var(--coral-soft); }
@@ -175,32 +174,32 @@ section[hidden]{display:none;}
 .stop-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
 .stop-name{font-weight:600; font-size:15.5px;}
 .stop-region{font-size:12.5px; color:var(--ink-soft);}
-.stop-dates{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ocean); margin-top:2px; }
-.stop-spend{ font-family:'IBM Plex Mono', monospace; font-size:16px; font-weight:600; color:var(--coral); white-space:nowrap; }
+.stop-dates{ font-family:'Space Mono', monospace; font-size:12px; color:var(--ocean); margin-top:2px; }
+.stop-spend{ font-family:'Space Mono', monospace; font-size:16px; font-weight:600; color:var(--coral); white-space:nowrap; }
 .stop-remove{ background:none; border:none; color:var(--ink-soft); font-size:12px; cursor:pointer; text-decoration:underline; padding:0; margin-top:6px; }
-.now-badge{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; background:var(--coral); color:#fff; padding:2px 8px; border-radius:10px; margin-left:8px; }
+.now-badge{ font-family:'Space Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; background:var(--coral); color:#fff; padding:2px 8px; border-radius:10px; margin-left:8px; }
 
 /* ---------- CANDIDATES ---------- */
 .add-place-form{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
 .add-place-form input{
   flex:1; min-width:140px; padding:9px 11px; border-radius:9px; border:1px solid var(--line-strong);
-  font-family:'Inter', sans-serif; font-size:13px; background:#fff;
+  font-family:'Space Mono', monospace; font-size:13px; background:#fff;
 }
 .add-place-form button{
-  font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; background:var(--ocean); color:#fff;
+  font-family:'Space Mono', monospace; font-size:12.5px; font-weight:600; background:var(--ocean); color:#fff;
   border:none; border-radius:9px; padding:9px 14px; cursor:pointer; white-space:nowrap;
 }
 .candidate-search{
   width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line-strong);
-  font-family:'Inter', sans-serif; font-size:13.5px; margin-bottom:14px; background:#fff;
+  font-family:'Space Mono', monospace; font-size:13.5px; margin-bottom:14px; background:#fff;
 }
 .candidate-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; max-height:340px; overflow-y:auto; padding-right:4px; }
 .candidate{ border:1px solid var(--line); border-radius:10px; padding:11px 12px; background:#fff; }
 .candidate-name{font-size:13.5px; font-weight:600;}
 .candidate-region{font-size:11.5px; color:var(--ink-soft); margin:2px 0 8px;}
-.candidate-rating{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sand); }
+.candidate-rating{ font-family:'Space Mono', monospace; font-size:11px; color:var(--sand); }
 .add-btn{
-  font-family:'IBM Plex Mono', monospace; font-size:11.5px; background:var(--coral-soft); color:var(--coral);
+  font-family:'Space Mono', monospace; font-size:11.5px; background:var(--coral-soft); color:var(--coral);
   border:none; border-radius:20px; padding:5px 11px; cursor:pointer; margin-top:6px;
 }
 .add-btn:hover{background:var(--coral); color:#fff;}
@@ -215,18 +214,14 @@ section[hidden]{display:none;}
 .field label{ display:block; font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px; }
 .field input, .field select{
   width:100%; padding:9px 10px; border-radius:9px; border:1px solid var(--line-strong);
-  font-family:'Inter', sans-serif; font-size:13.5px; background:#fff; color:var(--ink);
+  font-family:'Space Mono', monospace; font-size:13.5px; background:#fff; color:var(--ink);
 }
 .amount-row{ display:grid; grid-template-columns:1fr 90px; gap:8px; }
 .submit-btn{
-  font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; background:var(--ocean); color:#fff;
+  font-family:'Space Mono', monospace; font-size:13px; font-weight:600; background:var(--ocean); color:#fff;
   border:none; border-radius:9px; padding:11px 18px; cursor:pointer; margin-top:4px;
 }
 .submit-btn:hover{background:var(--ocean-deep);}
-
-.pace-grid{ display:flex; gap:24px; flex-wrap:wrap; }
-.pace-stat .num{ font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; color:var(--ocean); }
-.pace-stat .label{ font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-top:2px; }
 
 .breakdown{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:22px 0; }
 .breakdown-col .section-title{font-size:14px;}
@@ -239,11 +234,11 @@ section[hidden]{display:none;}
 .exp-year{ margin-top:14px; }
 .exp-year-head{ display:flex; align-items:baseline; justify-content:space-between; padding:6px 2px 8px;
   border-bottom:1px solid var(--line-strong); margin-bottom:8px; }
-.exp-year-title{ font-family:'Fraunces', serif; font-size:20px; font-weight:600; color:var(--ink); }
-.exp-year-total{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft); }
+.exp-year-title{ font-family:'Archivo Black', sans-serif; font-size:20px; font-weight:600; color:var(--ink); }
+.exp-year-total{ font-family:'Space Mono', monospace; font-size:13px; color:var(--ink-soft); }
 .exp-month{ border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--paper); overflow:hidden; }
 .exp-month-head{ display:flex; align-items:center; gap:10px; width:100%; padding:12px 14px;
-  background:none; border:none; cursor:pointer; text-align:left; font-family:'Inter', sans-serif; }
+  background:none; border:none; cursor:pointer; text-align:left; font-family:'Space Mono', monospace; }
 .exp-month-head:hover{ background:rgba(0,0,0,0.02); }
 .exp-month-caret{ transition:transform 0.15s; color:var(--ink-soft); font-size:12px; }
 .exp-month.open .exp-month-caret{ transform:rotate(180deg); }
@@ -258,7 +253,7 @@ section[hidden]{display:none;}
   border-bottom:1px solid var(--line-strong); padding:8px 6px;
 }
 .expense-table td{ padding:10px 6px; border-bottom:1px solid var(--line); font-size:13px; vertical-align:top; }
-.expense-table td.amt{font-family:'IBM Plex Mono', monospace; font-weight:600; white-space:nowrap;}
+.expense-table td.amt{font-family:'Space Mono', monospace; font-weight:600; white-space:nowrap;}
 .currency-tag{ font-size:10.5px; color:var(--ink-soft); }
 .del-btn{ background:none; border:none; color:var(--ink-soft); cursor:pointer; font-size:15px; line-height:1; }
 .del-btn:hover{color:var(--coral);}
@@ -278,26 +273,26 @@ section[hidden]{display:none;}
 .ocr-progress.active{ display:block; }
 .ocr-bar{ height:6px; background:var(--line); border-radius:6px; overflow:hidden; margin-bottom:6px; }
 .ocr-bar-fill{ height:100%; background:var(--ocean); border-radius:6px; transition:width 0.3s; width:0; }
-.ocr-status{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft); }
+.ocr-status{ font-family:'Space Mono', monospace; font-size:11.5px; color:var(--ink-soft); }
 .ocr-input{ display:none; }
 
 /* ---------- SETTINGS TAB ---------- */
 .settings-group{ margin-bottom:24px; }
-.settings-group-title{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+.settings-group-title{ font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--line); }
 .setting-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
 .setting-row:last-child{ border-bottom:none; }
 .setting-label{ font-size:13.5px; }
 .setting-label small{ display:block; font-size:11.5px; color:var(--ink-soft); margin-top:2px; }
 .setting-input{ max-width:220px; }
-.setting-input input, .setting-input select{ width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line-strong); font-size:13px; background:#fff; font-family:'Inter', sans-serif; }
+.setting-input input, .setting-input select{ width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line-strong); font-size:13px; background:#fff; font-family:'Space Mono', monospace; }
 .categories-list{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
 .cat-row{ display:flex; align-items:center; gap:8px; }
-.cat-row input{ flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--line-strong); font-size:13px; background:#fff; font-family:'Inter', sans-serif; }
+.cat-row input{ flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--line-strong); font-size:13px; background:#fff; font-family:'Space Mono', monospace; }
 .cat-row button{ background:none; border:none; color:var(--ink-soft); cursor:pointer; font-size:16px; padding:4px; }
 .cat-row button:hover{ color:var(--coral); }
-.cat-manage-link{ background:none; border:none; font-size:11px; color:var(--ocean); cursor:pointer; font-family:'Inter', sans-serif; text-decoration:underline; padding:0; margin-left:4px; }
+.cat-manage-link{ background:none; border:none; font-size:11px; color:var(--ocean); cursor:pointer; font-family:'Space Mono', monospace; text-decoration:underline; padding:0; margin-left:4px; }
 .add-cat-btn{
-  font-family:'IBM Plex Mono', monospace; font-size:12px; background:none;
+  font-family:'Space Mono', monospace; font-size:12px; background:none;
   border:1px dashed var(--line-strong); border-radius:8px; padding:8px 14px;
   cursor:pointer; color:var(--ink-soft); margin-top:6px; width:100%;
 }
@@ -317,7 +312,7 @@ section[hidden]{display:none;}
 .trip-opt.best{ border-color:var(--coral); box-shadow:0 0 0 1px var(--coral); }
 .trip-opt-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
 .trip-opt-mode{ font-weight:600; font-size:15px; }
-.trip-opt-price{ font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--coral); font-size:16px; }
+.trip-opt-price{ font-family:'Space Mono', monospace; font-weight:700; color:var(--coral); font-size:16px; }
 .trip-opt-badge{
   font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; font-weight:700;
   background:var(--coral); color:#fff; border-radius:6px; padding:2px 7px;
@@ -338,19 +333,19 @@ section[hidden]{display:none;}
   background:var(--paper); border-radius:16px; padding:22px; max-width:480px; width:100%;
   max-height:calc(100vh - 40px); overflow-y:auto; margin:auto;
 }
-.modal h3{font-family:'Fraunces', serif; margin:0 0 14px; font-size:18px;}
+.modal h3{font-family:'Archivo Black', sans-serif; margin:0 0 14px; font-size:18px;}
 .modal-actions{display:flex; gap:10px; margin-top:16px;}
 /* Edit expense popover (anchored near the row's edit button) */
 #editExpensePop{
   position:fixed; z-index:70; background:var(--paper); border:1px solid var(--line-strong); border-radius:12px;
   box-shadow:0 10px 30px rgba(0,0,0,0.18); padding:16px; width:300px; max-width:94vw;
-  max-height:85vh; overflow-y:auto; font-family:'Inter', sans-serif;
+  max-height:85vh; overflow-y:auto; font-family:'Space Mono', monospace;
 }
 #editExpensePop[hidden]{ display:none; }
 #editExpensePop label{ font-size:12px; color:var(--ink-soft); font-weight:500; display:block; margin-bottom:4px; }
 #editExpensePop input, #editExpensePop select{
   width:100%; border:1px solid var(--line-strong); border-radius:8px; padding:8px;
-  font-size:13px; background:#fff; color:var(--ink); box-sizing:border-box; font-family:'Inter', sans-serif;
+  font-size:13px; background:#fff; color:var(--ink); box-sizing:border-box; font-family:'Space Mono', monospace;
 }
 .edit-pop-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
 .edit-pop-head h3{ margin:0; font-size:16px; }
@@ -358,16 +353,16 @@ section[hidden]{display:none;}
 .edit-pop-close:hover{ color:var(--coral); }
 .btn-secondary{
   flex:1; background:none; border:1px solid var(--line-strong); border-radius:9px; padding:9px; cursor:pointer;
-  font-size:13px; font-family:'Inter', sans-serif;
+  font-size:13px; font-family:'Space Mono', monospace;
 }
 .btn-primary{
   flex:1; background:var(--coral); color:#fff; border:none; border-radius:9px; padding:9px; cursor:pointer;
-  font-size:13px; font-weight:600; font-family:'Inter', sans-serif;
+  font-size:13px; font-weight:600; font-family:'Space Mono', monospace;
 }
 .btn-primary:hover{ opacity:0.9; }
 .panel-meta{ font-size:12.5px; color:var(--ink-soft); margin-bottom:14px; }
-.panel-total{ font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; color:var(--coral); margin-bottom:2px; }
-.panel-total-sub{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); margin-bottom:16px; }
+.panel-total{ font-family:'Space Mono', monospace; font-size:22px; font-weight:600; color:var(--coral); margin-bottom:2px; }
+.panel-total-sub{ font-family:'Space Mono', monospace; font-size:12px; color:var(--ink-soft); margin-bottom:16px; }
 .panel-expenses{ max-height:180px; overflow-y:auto; margin-bottom:14px; border-top:1px solid var(--line); padding-top:10px; }
 .panel-expense-row{ display:flex; justify-content:space-between; font-size:12.5px; padding:5px 0; border-bottom:1px solid var(--line); }
 
@@ -382,7 +377,7 @@ section[hidden]{display:none;}
 .ocr-review-details{ flex:1; min-width:0; }
 .ocr-review-desc{ font-size:13.5px; font-weight:500; }
 .ocr-review-meta{ font-size:12px; color:var(--ink-soft); margin-top:2px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-.ocr-review-amount{ font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--coral); font-size:14px; white-space:nowrap; }
+.ocr-review-amount{ font-family:'Space Mono', monospace; font-weight:600; color:var(--coral); font-size:14px; white-space:nowrap; }
 .ocr-review-cat{ padding:3px 8px; border-radius:6px; border:1px solid var(--line-strong); font-size:11px; background:#fff; cursor:pointer; }
 .ocr-review-split{ margin-top:4px; }
 .ocr-review-note-wrap{ margin-top:8px; display:flex; align-items:center; gap:6px; }
@@ -395,13 +390,49 @@ section[hidden]{display:none;}
 .toast{
   position:fixed; top:18px; left:50%; transform:translateX(-50%) translateY(-14px); z-index:60;
   background:var(--ink); color:#fff; padding:12px 20px; border-radius:30px; font-size:13px;
-  font-family:'IBM Plex Mono', monospace; opacity:0; transition:opacity 0.25s, transform 0.25s; pointer-events:none;
+  font-family:'Space Mono', monospace; opacity:0; transition:opacity 0.25s, transform 0.25s; pointer-events:none;
   box-shadow:0 8px 24px rgba(0,0,0,0.25);
 }
 .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
 .footer-note{ text-align:center; font-size:11.5px; color:var(--ink-soft); margin-top:30px; }
-.reset-link{ background:none; border:none; text-decoration:underline; color:var(--ink-soft); cursor:pointer; font-size:11.5px; font-family:'Inter', sans-serif; }
+.reset-link{ background:none; border:none; text-decoration:underline; color:var(--ink-soft); cursor:pointer; font-size:11.5px; font-family:'Space Mono', monospace; }
+
+/* ---------- TRASH / BRUTAL SKIN ---------- */
+.card{
+  border:2px solid var(--ink); border-radius:var(--radius);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.hero{
+  border:2px solid var(--ink); border-radius:var(--radius);
+  box-shadow:6px 6px 0 var(--coral);
+}
+.hero h1{ font-family:'Permanent Marker', cursive; font-weight:400; letter-spacing:-.02em; }
+.hero-eyebrow{ font-family:'Permanent Marker', cursive; color:var(--coral-soft); transform:rotate(-2deg); display:inline-block; }
+.section-title, .settings-head h3, .modal h3, .exp-year-title{
+  font-family:'Archivo Black', sans-serif; text-transform:uppercase; letter-spacing:-.02em;
+}
+.tab-btn{ font-family:'Archivo Black', sans-serif; text-transform:uppercase; letter-spacing:-.01em; }
+.tab-btn.active{ border-bottom:4px solid var(--coral); }
+.route-stat .num, .dash-kpi .num{ font-family:'Archivo Black', sans-serif; }
+.submit-btn, .tracker-bar-btn.primary, .add-place-form button, .btn-primary{
+  border:2px solid var(--ink); border-radius:var(--radius); box-shadow:2px 2px 0 var(--ink);
+}
+.tracker-bar-btn.ghost, .btn-secondary, .add-cat-btn, .trip-invert button{
+  border:2px solid var(--ink); border-radius:var(--radius);
+}
+.tracker-selector, .field input, .field select, .add-place-form input, .candidate-search,
+.cat-row input, .setting-input input, .setting-input select{
+  border:1.5px solid var(--ink); border-radius:var(--radius);
+}
+.stop-mark{ border:2px solid var(--ink); border-radius:50%; }
+.now-badge, .trip-opt-badge, .place-tag, .place-tag.itin{
+  border:1.5px solid var(--ink); border-radius:2px;
+}
+.toast{ border:2px solid var(--coral); border-radius:2px; }
+.overlay{ background:rgba(18,16,14,0.72); }
+.modal, #editExpensePop{ border:2px solid var(--ink); border-radius:var(--radius); box-shadow:6px 6px 0 var(--coral); }
+.trip-opt.best{ border:2px solid var(--coral); box-shadow:3px 3px 0 var(--coral); }
 
 @media (max-width:600px){
   .app{ padding:16px 12px 50px; }
@@ -412,7 +443,6 @@ section[hidden]{display:none;}
   .hero-top{flex-direction:column;}
   .hero-totals{text-align:left;}
   .hero-stats{gap:16px;}
-  .pace-grid{gap:16px;}
   .tabs{gap:2px;}
   .tab-btn{margin-right:12px; font-size:12px; padding:8px 2px;}
   .tracker-bar{flex-direction:column; align-items:stretch;}
@@ -448,7 +478,6 @@ section[hidden]{display:none;}
       <div>
         <p class="hero-eyebrow" id="heroEyebrow">Diario de ruta</p>
         <h1 id="heroTitle">Expense Tracker</h1>
-        <p class="hero-sub" id="heroSub">Cargando datos...</p>
         <div class="hero-now" id="heroNow"></div>
       </div>
       <div class="hero-totals">
@@ -459,31 +488,15 @@ section[hidden]{display:none;}
     <div class="hero-stats">
       <div class="hero-stat">
         <div class="num mono" id="statStops">0</div>
-        <div class="label" id="statStopsLabel">Lugares</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num mono" id="statDay">–</div>
-        <div class="label" id="statDayLabel">Día</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num mono" id="statMonth">$ 0</div>
-        <div class="label" id="statMonthLabel">Este mes</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num mono" id="statAvg">$ 0</div>
-        <div class="label" id="statAvgLabel">Promedio/día</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num mono" id="statAvgMonth">$ 0</div>
-        <div class="label" id="statAvgMonthLabel">Promedio/mes</div>
+        <div class="label" id="statStopsLabel">Paradas</div>
       </div>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="itinerary">01 — Itinerario</button>
-    <button class="tab-btn" data-tab="expenses">02 — Gastos</button>
-    <button class="tab-btn" data-tab="dashboard">03 — Dashboard</button>
+    <button class="tab-btn active" data-tab="itinerary">Itinerario</button>
+    <button class="tab-btn" data-tab="expenses">Gastos</button>
+    <button class="tab-btn" data-tab="dashboard">Dashboard</button>
   </div>
 
   <!-- DASHBOARD TAB -->
@@ -501,13 +514,13 @@ section[hidden]{display:none;}
       <div class="timeline" id="timeline"></div>
     </div>
     <div class="card" style="margin-top:16px;">
-      <p class="section-title">Todos los lugares</p>
-      <p class="section-hint">Los del recorrido y los que guardaste como posibles. Tocá uno para ver sus gastos.</p>
+      <p class="section-title">Lugares que ya estuviste</p>
+      <p class="section-hint">Solo las paradas del recorrido. Tocá una para ver sus gastos.</p>
       <div id="allPlacesList"></div>
     </div>
-    <div class="card" style="margin-top:16px;">
-      <p class="section-title">Lugares posibles</p>
-      <p class="section-hint">Agregá los que quieras.</p>
+    <details class="card trip-details" style="margin-top:16px;">
+      <summary>+ Agregar lugares</summary>
+      <p class="section-hint">Sumá lugares al recorrido o guardalos como posibles.</p>
       <form class="add-place-form" id="addPlaceForm">
         <input type="text" id="newPlaceName" placeholder="Nombre del lugar" required />
         <input type="text" id="newPlaceRegion" placeholder="Región (opcional)" />
@@ -515,7 +528,7 @@ section[hidden]{display:none;}
       </form>
       <input type="text" class="candidate-search" id="candidateSearch" placeholder="Buscar lugar o región..." />
       <div class="candidate-grid" id="candidateGrid"></div>
-    </div>
+    </details>
     <details class="card trip-details" style="margin-top:16px;">
       <summary>¿Cómo llegar?</summary>
       <p class="section-hint">Compará opciones de viaje entre dos lugares: ómnibus, BlaBlaCar, uber, avión, y combinaciones. Ordenadas de más barata a más cara.</p>
@@ -581,17 +594,6 @@ section[hidden]{display:none;}
       </form>
     </div>
 
-    <div class="card" style="margin-top:16px;">
-      <p class="section-title">Ritmo</p>
-      <p class="section-hint">Cómo venís gastando en promedio.</p>
-      <div class="pace-grid">
-        <div class="pace-stat"><div class="num mono" id="paceDay">–</div><div class="label" id="paceDayLabel">Día</div></div>
-        <div class="pace-stat"><div class="num mono" id="paceAvg">$ 0</div><div class="label" id="paceAvgLabel">Promedio/día</div></div>
-        <div class="pace-stat"><div class="num mono" id="paceAvgMonth">$ 0</div><div class="label" id="paceAvgMonthLabel">Promedio/mes</div></div>
-        <div class="pace-stat"><div class="num mono" id="paceToday">$ 0</div><div class="label">Gastado hoy</div></div>
-      </div>
-    </div>
-
     <div class="breakdown">
       <div class="card breakdown-col">
         <p class="section-title">Por categoría</p>
@@ -641,7 +643,7 @@ section[hidden]{display:none;}
   <section id="tab-dashboard" hidden>
     <div class="card">
       <p class="section-title">Filtros del dashboard</p>
-      <p class="section-hint">Elegí año, mes, lugar, categoría y monedas. Los filtros se comparten con la pestaña Gastos.</p>
+      <p class="section-hint">Elegí año, mes, lugar, categoría y monedas. Año, mes y lugar también filtran el historial de Gastos.</p>
       <div class="dash-filters">
         <label class="field">
           <span class="exp-filter-label">Año</span>
@@ -693,27 +695,26 @@ section[hidden]{display:none;}
         <div class="dash-kpi coral"><div class="num" id="dashTotalArs">$ 0</div><div class="label">Pesos (ARS)</div></div>
         <div class="dash-kpi"><div class="num" id="dashTotalBrl">R$ 0</div><div class="label">Reales (BRL)</div></div>
         <div class="dash-kpi"><div class="num" id="dashTotalUsd">US$ 0</div><div class="label">Dólares (USD)</div></div>
-        <div class="dash-kpi"><div class="num" id="dashCount">0</div><div class="label">Gastos</div></div>
-        <div class="dash-kpi"><div class="num" id="dashTopPlace">—</div><div class="label">Lugar con más gasto</div></div>
-        <div class="dash-kpi"><div class="num" id="dashTopCat">—</div><div class="label">Categoría con más gasto</div></div>
+        <div class="dash-kpi"><div class="num" id="dashAvgDay">$ 0</div><div class="label">Promedio/día</div></div>
+        <div class="dash-kpi"><div class="num" id="dashAvgMonth">$ 0</div><div class="label">Promedio/mes</div></div>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px;">
       <p class="section-title">Gráfico por categoría</p>
-      <p class="section-hint">Cada categoría armada, con lo gastado en el mes (en la moneda elegida).</p>
+      <p class="section-hint">Cada categoría armada, con lo gastado en el período elegido (en la moneda elegida).</p>
       <div id="dashCategoryChart"></div>
     </div>
 
     <div class="card" style="margin-top:16px;">
       <p class="section-title">Gráfico por lugar</p>
-      <p class="section-hint">Cuánto se gastó en cada lugar del recorrido.</p>
+      <p class="section-hint">Solo los lugares con gastos cargados, según los filtros elegidos.</p>
       <div id="dashPlaceChart"></div>
     </div>
 
     <div class="card" style="margin-top:16px;">
       <p class="section-title">Ranking de gasto por lugar</p>
-      <p class="section-hint">Todo lo cargado hasta ahora, de mayor a menor.</p>
+      <p class="section-hint">Según los filtros elegidos, de mayor a menor.</p>
       <div id="rankingBars"></div>
     </div>
 
@@ -721,12 +722,6 @@ section[hidden]{display:none;}
       <p class="section-title">Dónde se gastó, por lugar y categoría</p>
       <p class="section-hint">Cruce de todos los lugares con todas las categorías, en la moneda elegida.</p>
       <div class="matrix-wrap" id="dashMatrix"></div>
-    </div>
-
-    <div class="card" style="margin-top:16px;">
-      <p class="section-title">Detalle de gastos</p>
-      <p class="section-hint">La planilla completa, respetando los filtros elegidos arriba. Tocá una fila para editarla en Gastos.</p>
-      <div id="dashTable"></div>
     </div>
   </section>
 
@@ -1012,11 +1007,19 @@ function totalForAverage(tracker){
   return tracker.expenses.filter(e=>!(tracker.avgExcluded||[]).includes(e.category))
     .reduce((s,e)=>s+toMain(e.amount, e.currency||tracker.primaryCurrency, tracker),0);
 }
+// Paradas efectivamente visitadas. Compatible con datos viejos que usaban status:'confirmed'.
+function visitedPlaces(tracker){
+  tracker = tracker || t();
+  if(!tracker) return [];
+  return (tracker.places||[]).filter(p => p && p.id !== 'general' &&
+    (p.inItinerary || p.status === 'confirmed' || !!p.start))
+    .sort((a,b) => (a.order||0) - (b.order||0) || (a.name||'').localeCompare(b.name||''));
+}
 function currentStop(tracker){
   tracker = tracker || t();
   if(!tracker) return null;
   const today = todayStr();
-  const itinerary = tracker.places.filter(p=>p.inItinerary && p.id!=='general').sort((a,b)=>(a.order||0)-(b.order||0));
+  const itinerary = visitedPlaces(tracker);
   let found = itinerary.find(p => p.start && p.start<=today && (!p.end || p.end>=today));
   if(found) return found;
   const past = itinerary.filter(p => p.start && p.start<=today);
@@ -1132,49 +1135,14 @@ function renderHero(){
   document.getElementById('heroEyebrow').textContent = 'Expense Tracker';
   document.getElementById('heroTitle').textContent = tr.name;
 
-  const itinerary = tr.places.filter(p=>p.inItinerary && p.id!=='general').sort((a,b)=>(a.order||0)-(b.order||0));
-  document.getElementById('heroSub').textContent = itinerary.length
-    ? itinerary.map(p=>p.name).join(' \u2192 ')
-    : 'Todavia no armaste el itinerario';
-
   document.getElementById('statTotalBRL').textContent = fmtCur(total, mc, tr);
 
   const otherCurrencies = tr.currencies.filter(c=>c.code!==mc);
   document.getElementById('statTotalOther').textContent = otherCurrencies.map(c=>fmtCur(fromMain(total, c.code, tr), c.code, tr)).join(' \u00b7 ');
 
-  const itineraryCount = tr.places.filter(p=>p.inItinerary).length;
+  const itineraryCount = visitedPlaces(tr).length;
   document.getElementById('statStops').textContent = itineraryCount;
   document.getElementById('statStopsLabel').textContent = mc === 'BRL' ? 'Paradas' : 'Lugares';
-
-  const today = new Date(); today.setHours(0,0,0,0);
-  const startDate = new Date((tr.startDate || todayStr()) + 'T00:00:00');
-  const diffDays = Math.round((startDate - today) / 86400000);
-  const dayEl = document.getElementById('statDay');
-  const dayLabelEl = document.getElementById('statDayLabel');
-  let dayNum = 1;
-  if(diffDays > 0){
-    dayEl.textContent = diffDays;
-    dayLabelEl.textContent = 'Dias para empezar';
-  } else {
-    dayNum = Math.abs(diffDays) + 1;
-    dayEl.textContent = dayNum;
-    dayLabelEl.textContent = 'Dia';
-  }
-  document.getElementById('statAvg').textContent = fmtCur(totalForAverage(tr) / Math.max(dayNum,1), mc, tr);
-  document.getElementById('statAvgLabel').textContent = 'Promedio/día';
-
-  // Este mes
-  const thisMonth = todayStr().slice(0,7);
-  const monthTotal = tr.expenses.filter(e=>(e.date||'').slice(0,7)===thisMonth)
-    .reduce((s,e)=>s+toMain(e.amount,e.currency||mc,tr),0);
-  document.getElementById('statMonth').textContent = fmtCur(monthTotal, mc, tr);
-  const monthNames = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-  document.getElementById('statMonthLabel').textContent = monthNames[Number(thisMonth.slice(5,7))-1] + ' ' + thisMonth.slice(0,4);
-
-  // Promedio mensual
-  const monthsElapsed = Math.max(1, Math.ceil(dayNum / 30.44));
-  document.getElementById('statAvgMonth').textContent = fmtCur(totalForAverage(tr) / monthsElapsed, mc, tr);
-  document.getElementById('statAvgMonthLabel').textContent = 'Promedio/mes';
 
   const cur = currentStop(tr);
   const nowEl = document.getElementById('heroNow');
@@ -1206,7 +1174,7 @@ function renderTimeline(){
   const tr = t(); if(!tr) return;
   const wrap = document.getElementById('timeline');
   const mc = tr.primaryCurrency;
-  const itinerary = tr.places.filter(p=>p.inItinerary).sort((a,b)=>(a.order||0)-(b.order||0));
+  const itinerary = visitedPlaces(tr);
   if(itinerary.length === 0){
     wrap.innerHTML = '<div class="empty-state">Todavia no agregaste paradas al itinerario.</div>';
     return;
@@ -1312,23 +1280,6 @@ function renderBreakdowns(){
       <div class="bar-amt">${fmtCur(amt,mc,tr)}</div>
     </div>`;
   }).join('') : '<div class="empty-state">Sin gastos todavia.</div>';
-}
-
-function renderPace(){
-  const tr = t(); if(!tr) return;
-  const mc = tr.primaryCurrency;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const startDate = new Date((tr.startDate || todayStr()) + 'T00:00:00');
-  const diffDays = Math.round((today - startDate) / 86400000);
-  const dayNum = Math.max(diffDays + 1, 1);
-  document.getElementById('paceDay').textContent = diffDays >= 0 ? ('Dia ' + dayNum) : 'Aun no arranca';
-  document.getElementById('paceAvg').textContent = fmtCur(totalForAverage(tr) / dayNum, mc, tr);
-  document.getElementById('paceAvgLabel').textContent = 'Promedio/día';
-  const monthsElapsed = Math.max(1, Math.ceil(dayNum / 30.44));
-  document.getElementById('paceAvgMonth').textContent = fmtCur(totalForAverage(tr) / monthsElapsed, mc, tr);
-  document.getElementById('paceAvgMonthLabel').textContent = 'Promedio/mes';
-  const todaySpend = tr.expenses.filter(e=>e.date===todayStr()).reduce((s,e)=>s+toMain(e.amount,e.currency||mc,tr),0);
-  document.getElementById('paceToday').textContent = fmtCur(todaySpend, mc, tr);
 }
 
 function renderExpenseTable(){
@@ -1707,8 +1658,7 @@ function renderRoute(){
   const tr = t(); if(!tr) return;
   const stats = document.getElementById('routeStats');
   const legsWrap = document.getElementById('routeLegs');
-  const itinerary = (tr.places||[]).filter(p => p.inItinerary && p.id !== 'general' && p.lat != null && p.lon != null)
-    .sort((a,b) => (a.order||0) - (b.order||0));
+  const itinerary = visitedPlaces(tr).filter(p => p.lat != null && p.lon != null);
   let straight = 0, byRoad = 0;
   const legs = [];
   for(let i = 1; i < itinerary.length; i++){
@@ -1734,17 +1684,14 @@ function renderRoute(){
 function renderAllPlaces(){
   const tr = t(); if(!tr) return;
   const wrap = document.getElementById('allPlacesList');
-  const places = [...(tr.places||[])].sort((a,b) => {
-    if(a.inItinerary !== b.inItinerary) return a.inItinerary ? -1 : 1;
-    return (a.order||0) - (b.order||0) || (a.name||'').localeCompare(b.name||'');
-  });
-  if(!places.length){ wrap.innerHTML = '<div class="empty-state">Todavía no guardaste lugares.</div>'; return; }
+  const places = visitedPlaces(tr);
+  if(!places.length){ wrap.innerHTML = '<div class="empty-state">Todavía no armaste el itinerario.</div>'; return; }
   const mc = tr.primaryCurrency;
   wrap.innerHTML = places.map(p => `
     <div class="place-row">
       <span class="place-name">${esc(p.name)}</span>
       ${p.region ? `<span class="place-tag">${esc(p.region)}</span>` : ''}
-      ${p.inItinerary ? '<span class="place-tag itin">En el recorrido</span>' : ''}
+      <span class="place-tag itin">En el recorrido</span>
       <span class="place-spend">${fmtCur(spentMainFor(p.id, tr), mc, tr)}</span>
       <button type="button" class="place-detail-btn" data-place-detail="${esc(p.id)}">Ver detalle</button>
     </div>
@@ -1869,7 +1816,6 @@ function renderDashboard(){
   const months = dashMonths(tr, year);
   dashFillSelect('dashMonth', months.map(m => ({value:m, label:monthLabel(m)})), year === 'all' ? 'Todos los meses' : 'Todos los meses de ' + year, document.getElementById('dashMonth').value);
 
-  const hasGeneral = listHasGeneral(tr);
   const placeOpts = dashPlaceOptions(tr);
   dashFillSelect('dashPlace', placeOpts, 'Todos los lugares', document.getElementById('dashPlace').value);
 
@@ -1891,7 +1837,14 @@ function renderDashboard(){
   document.getElementById('dashTotalArs').textContent = fmtCur(fromMain(totalMain,'ARS',tr),'ARS',tr);
   document.getElementById('dashTotalBrl').textContent = fmtCur(fromMain(totalMain,'BRL',tr),'BRL',tr);
   document.getElementById('dashTotalUsd').textContent = fmtCur(fromMain(totalMain,'USD',tr),'USD',tr);
-  document.getElementById('dashCount').textContent = list.length;
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const startDate = new Date((tr.startDate || todayStr()) + 'T00:00:00');
+  const diffDays = Math.round((today - startDate) / 86400000);
+  const dayNum = Math.max(diffDays + 1, 1);
+  const monthsElapsed = Math.max(1, Math.ceil(dayNum / 30.44));
+  document.getElementById('dashAvgDay').textContent = fmtCur(fromMain(totalMain/dayNum, cur, tr), cur, tr);
+  document.getElementById('dashAvgMonth').textContent = fmtCur(fromMain(totalMain/monthsElapsed, cur, tr), cur, tr);
 
   const placeTotals = {}, catTotals = {};
   list.forEach(e => {
@@ -1899,14 +1852,6 @@ function renderDashboard(){
     placeTotals[pid] = (placeTotals[pid]||0) + toMain(e.amount, e.currency||mc, tr);
     catTotals[e.category || 'Otros'] = (catTotals[e.category || 'Otros']||0) + toMain(e.amount, e.currency||mc, tr);
   });
-  const topOf = obj => {
-    const e = Object.entries(obj).sort((a,b) => b[1]-a[1])[0];
-    if(!e) return '—';
-    if(obj === placeTotals){ return dashPlaceName(e[0], tr); }
-    return e[0];
-  };
-  document.getElementById('dashTopPlace').textContent = topOf(placeTotals);
-  document.getElementById('dashTopCat').textContent = topOf(catTotals);
 
   const month = document.getElementById('dashMonth').value;
   const filters = [];
@@ -1923,14 +1868,14 @@ function renderDashboard(){
   Object.assign(catAmounts, catTotals);
   dashChart('dashCategoryChart', catAmounts, tr, cur, false);
 
-  const placeAmounts = {};
-  (tr.places||[]).forEach(p => placeAmounts[p.id] = 0);
-  if(hasGeneral) placeAmounts.general = 0;
-  Object.assign(placeAmounts, placeTotals);
+  // Solo lugares con gastos cargados
   const placeChartLabels = {};
   (tr.places||[]).forEach(p => placeChartLabels[p.id] = p.name);
   placeChartLabels.general = 'General';
-  dashChart('dashPlaceChart', Object.fromEntries(Object.entries(placeAmounts).map(([id,amt]) => [placeChartLabels[id] || id, amt])), tr, cur, true);
+  const placeChartAmounts = Object.fromEntries(Object.entries(placeTotals)
+    .filter(([,amt]) => amt > 0)
+    .map(([id,amt]) => [placeChartLabels[id] || dashPlaceName(id, tr), amt]));
+  dashChart('dashPlaceChart', placeChartAmounts, tr, cur, true);
 
   // Matriz lugar x categoría
   const matrixWrap = document.getElementById('dashMatrix');
@@ -1956,28 +1901,6 @@ function renderDashboard(){
     }).join('');
     const colTotals = catCols.map(c => `<td>${fmtCur(fromMain(cellTotals[c]||0,cur,tr),cur,tr)}</td>`).join('');
     matrixWrap.innerHTML = `<table class="matrix-table"><thead>${head}</thead><tbody>${body}</tbody><tfoot><tr><td>Total</td>${colTotals}<td>${fmtCur(fromMain(totalMain,cur,tr),cur,tr)}</td></tr></tfoot></table>`;
-  }
-
-  // Detalle de la planilla
-  const tableWrap = document.getElementById('dashTable');
-  if(!list.length){
-    tableWrap.innerHTML = '<div class="empty-state">No hay gastos para estos filtros.</div>';
-  } else {
-    tableWrap.innerHTML = `<table class="expense-table">
-      <thead><tr><th>Fecha</th><th>Lugar</th><th>Categoría</th><th>Nota</th><th>Pagado</th><th>En ${esc(cur)}</th><th></th></tr></thead>
-      <tbody>${list.map(e => {
-        const paidCur = e.currency || mc;
-        return `<tr>
-          <td class="mono">${esc(fmtDate(e.date) || e.date || '')}</td>
-          <td>${esc(dashPlaceName(dashPlaceId(e, tr), tr))}</td>
-          <td>${esc(e.category || 'Otros')}</td>
-          <td>${esc(e.note || '—')}</td>
-          <td class="amt">${fmtCur(Number(e.amount), paidCur, tr)}</td>
-          <td class="amt">${fmtCur(fromMain(toMain(e.amount, paidCur, tr), cur, tr), cur, tr)}</td>
-          <td class="actions-cell"><button type="button" class="edit-btn dash-edit-btn" data-dash-edit="${esc(e.id)}" title="Editar en Gastos">\u270e</button></td>
-        </tr>`;
-      }).join('')}</tbody>
-    </table>`;
   }
 }
 
@@ -2027,7 +1950,6 @@ function renderAll(){
   renderCategorySelect();
   renderCurrencySelect();
   renderBreakdowns();
-  renderPace();
   renderExpenseTable();
   renderRates();
   renderTripSelects();
@@ -2288,7 +2210,7 @@ function showOCRReview(rawText){
   const list = document.getElementById('ocrReviewList');
   let debugHtml = '';
   if(rawText){
-    debugHtml = `<details style="margin-bottom:14px;"><summary style="font-size:12px; color:var(--ink-soft); cursor:pointer; font-family:'IBM Plex Mono',monospace;">Ver texto OCR extraido</summary><pre style="font-size:11px; background:#f5f5f5; padding:10px; border-radius:8px; max-height:200px; overflow:auto; white-space:pre-wrap; margin-top:8px; font-family:'IBM Plex Mono',monospace;">${rawText.replace(/</g,'&lt;')}</pre></details>`;
+    debugHtml = `<details style="margin-bottom:14px;"><summary style="font-size:12px; color:var(--ink-soft); cursor:pointer; font-family:'Space Mono', monospace;">Ver texto OCR extraido</summary><pre style="font-size:11px; background:#f5f5f5; padding:10px; border-radius:8px; max-height:200px; overflow:auto; white-space:pre-wrap; margin-top:8px; font-family:'Space Mono', monospace;">${rawText.replace(/</g,'&lt;')}</pre></details>`;
   }
   const commonDate = ocrDetected.length ? ocrDetected[0].date : todayStr();
   const placeOpts = (() => {
@@ -2664,7 +2586,6 @@ document.addEventListener('click', e => {
   if(pop.hidden) return;
   if(pop.contains(e.target)) return;
   if(e.target.closest && e.target.closest('.edit-btn')) return;
-  if(e.target.closest && e.target.closest('.dash-edit-btn')) return;
   closeEditPop();
 });
 document.getElementById('editExpenseForm').addEventListener('submit', e => {
@@ -2873,12 +2794,6 @@ document.getElementById('dashYear').addEventListener('change', () => {
   document.getElementById('dashMonth').value = 'all';
   renderDashboard();
   renderExpenseTable();
-});
-document.getElementById('dashTable').addEventListener('click', e => {
-  const btn = e.target.closest ? e.target.closest('[data-dash-edit]') : null;
-  if(!btn) return;
-  goToTab('expenses');
-  openEditExpense(btn.dataset.dashEdit);
 });
 document.getElementById('dashResetFilters').addEventListener('click', () => {
   ['dashYear','dashMonth','dashPlace','dashCategory','dashOrigCurrency'].forEach(id => {

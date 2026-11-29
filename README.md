@@ -9,11 +9,12 @@ Trip expenses end up split between paper receipts, card statements and a phone n
 - **Multi-tracker** — several trackers in parallel, one active at a time.
 - **Multi-currency** — BRL / ARS / USD with configurable rates and a main currency for the hero.
 - **OCR** — upload a screenshot or photo of a statement; Tesseract.js detects rows, which you review and confirm before importing.
-- **Hero and ranking** — total in the main currency, breakdown by other currencies, entry count and category ranking.
-- **Itinerary** — route between destinations with total and per-leg kilometers, confirmed route and all saved places. The map is gone; coordinates are reused to calculate distances.
-- **Dashboard** — filters by year, month, place, category, paid currency, note and order; totals in ARS/BRL/USD, charts by category and place, place × category matrix and full expense detail. Place and month dropdowns come from loaded data, and filters also apply to the Expenses history.
+- **Hero** — total in the main currency, breakdown in other currencies and count of visited stops. The route summary and averages are no longer shown.
+- **Itinerary** — route between destinations with total and per-leg kilometers, confirmed route and the list of places you already visited. New places are added from an expandable menu. The map is gone; coordinates are reused to calculate distances.
+- **Dashboard** — filters by year, month, place, category, paid currency, note and order; totals in ARS/BRL/USD, per-day and per-month averages, charts by category and by place (only places with expenses) and place × category matrix. The full history lives only in Expenses. Place and month dropdowns come from loaded data, and year/month/place filters also apply to the Expenses history.
 - **Categories** — renaming a category also updates all saved expenses and average exclusions.
 - **Settings** — opened from the ⚙ button at the top, outside the tabs.
+- **Look** — cream/burgundy/black/white palette, disruptive typography and hard borders and shadows for a trash-style UI.
 - **Optional cloud** — JSONBin sync with your own Bin ID and API key. Without configuration, everything stays local.
 - **Backup** — export and import all trackers as a single JSON file.
 
@@ -28,7 +29,7 @@ python3 -m http.server
 
 1. Create a tracker and choose its main currency.
 2. Add expenses manually or upload a screenshot for OCR.
-3. Review the route in Itinerary, totals and rankings in Expenses, and filters in the Dashboard.
+3. Review the route and visited places in Itinerary, totals and history in Expenses, and totals, averages and filters in the Dashboard.
 4. Adjust rates, currencies and categories from the ⚙ button; renaming a category updates past expenses.
 5. Optionally configure JSONBin to sync, or download the JSON backup.
 
