@@ -10,8 +10,8 @@ Los gastos de un viaje terminan repartidos entre tickets de papel, el resumen de
 - **Multi-moneda**: BRL / ARS / USD con cotizaciones configurables y una moneda principal para el hero.
 - **OCR**: subís una captura o foto de movimientos; Tesseract.js detecta renglones que revisás antes de importar.
 - **Hero**: total en la moneda principal, desglose en otras monedas y cantidad de paradas visitadas. Ya no muestra el resumen de ruta ni los promedios.
-- **Itinerario**: recorrido entre destinos con kilómetros totales y por tramo, ruta confirmada y la lista de lugares que ya estuviste. Los lugares nuevos se agregan desde un menú expandible. El mapa ya no se usa; las coordenadas se aprovechan para calcular distancias.
-- **Dashboard**: filtros por año, mes, lugar, categoría, moneda pagada, nota y orden; totales en ARS/BRL/USD, promedio por día y por mes, gráficos por categoría y por lugar (solo con gastos cargados) y matriz lugar × categoría. El historial completo queda solo en Gastos. Los lugares y meses desplegables salen de los datos cargados y los filtros de año, mes y lugar también aplican al historial de Gastos.
+- **Itinerario**: recorrido entre destinos con kilómetros totales y por tramo, ruta confirmada y la lista de lugares que ya estuviste. El contador de paradas incluye todos los lugares visitados, tengan o no coordenadas; las distancias usan solo las que las tienen. Los lugares nuevos se agregan desde un menú expandible. El mapa ya no se usa; las coordenadas se aprovechan para calcular distancias.
+- **Dashboard**: filtros por año, mes, lugar, categoría, moneda pagada, nota y orden; totales en ARS/BRL/USD, promedio por día y por mes (gastos contados divididos por los días efectivamente viajados según las fechas de los lugares; sin contar gastos generales ni las categorías excluidas en Configuración), gráficos por categoría y por lugar (solo con gastos cargados) y matriz lugar × categoría. El historial completo queda solo en Gastos. Los lugares y meses desplegables salen de los datos cargados y los filtros de año, mes y lugar también aplican al historial de Gastos.
 - **Categorías**: al renombrar una categoría se actualizan también todos los gastos guardados y las exclusiones del promedio.
 - **Configuración**: se abre con el botón ⚙ arriba, fuera de las pestañas.
 - **Estética**: paleta crema/bordo/negro/blanco, tipografía disruptiva y bordes y sombras duras estilo trash.
@@ -28,7 +28,7 @@ python3 -m http.server
 ```
 
 1. Creá un tracker y elegí su moneda principal.
-2. Cargá gastos a mano o subí una captura para OCR.
+2. Cargá gastos a mano o subí una captura para OCR. Después de agregar un gasto, el formulario conserva la fecha elegida para que sigas cargando el mismo mes.
 3. Revisá el recorrido y los lugares visitados en Itinerario, los totales y el historial en Gastos y los totales, promedios y filtros del Dashboard.
 4. Ajustá cotizaciones, monedas y categorías desde el botón ⚙; renombrar una categoría actualiza los gastos anteriores.
 5. Opcionalmente configurá JSONBin para sincronizar, o descargá el respaldo JSON.

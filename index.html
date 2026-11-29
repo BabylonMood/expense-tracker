@@ -504,7 +504,7 @@ section[hidden]{display:none;}
   <section id="tab-itinerary">
     <div class="card">
       <p class="section-title">Recorrido del viaje</p>
-      <p class="section-hint">Tus destinos en orden y la distancia estimada entre cada parada.</p>
+      <p class="section-hint">Paradas visitadas y distancia estimada entre las que tienen coordenadas.</p>
       <div class="route-stats" id="routeStats"></div>
       <div id="routeLegs"></div>
     </div>
@@ -698,6 +698,7 @@ section[hidden]{display:none;}
         <div class="dash-kpi"><div class="num" id="dashAvgDay">$ 0</div><div class="label">Promedio/día</div></div>
         <div class="dash-kpi"><div class="num" id="dashAvgMonth">$ 0</div><div class="label">Promedio/mes</div></div>
       </div>
+      <p class="section-hint">Promedio = gastos contados ÷ días viajados (según las fechas de los lugares). Dejan afuera los gastos generales (vuelos, seguro, etc.) y las categorías excluidas en Configuración. <span id="dashAvgDetail"></span></p>
     </div>
 
     <div class="card" style="margin-top:16px;">
@@ -1001,11 +1002,25 @@ function spentMainFor(placeId, tracker){
   if(!tracker) return 0;
   return tracker.expenses.filter(e=>e.placeId===placeId).reduce((s,e)=>s+toMain(e.amount, e.currency||tracker.primaryCurrency, tracker),0);
 }
+// Para promediar: se excluyen las categorías marcadas en Config y todo lo que
+// esté cargado como gasto general (vuelos, seguro, etc.), incluso si la categoría
+// no estuviera en la lista de excluidas.
+function isAverageExpense(exp, tracker){
+  if((tracker.avgExcluded||[]).includes(exp.category)) return false;
+  const pid = dashPlaceId(exp, tracker);
+  if(pid === 'general') return false;
+  const place = (tracker.places||[]).find(p => p.id === pid);
+  return !(place && /general/i.test(place.name||''));
+}
+function averageMain(expenses, tracker){
+  const mc = tracker.primaryCurrency;
+  return (expenses||[]).filter(e => isAverageExpense(e, tracker))
+    .reduce((s,e)=>s+toMain(e.amount, e.currency||mc, tracker),0);
+}
 function totalForAverage(tracker){
   tracker = tracker || t();
   if(!tracker) return 0;
-  return tracker.expenses.filter(e=>!(tracker.avgExcluded||[]).includes(e.category))
-    .reduce((s,e)=>s+toMain(e.amount, e.currency||tracker.primaryCurrency, tracker),0);
+  return averageMain(tracker.expenses, tracker);
 }
 // Paradas efectivamente visitadas. Compatible con datos viejos que usaban status:'confirmed'.
 function visitedPlaces(tracker){
@@ -1014,6 +1029,28 @@ function visitedPlaces(tracker){
   return (tracker.places||[]).filter(p => p && p.id !== 'general' &&
     (p.inItinerary || p.status === 'confirmed' || !!p.start))
     .sort((a,b) => (a.order||0) - (b.order||0) || (a.name||'').localeCompare(b.name||''));
+}
+// Días efectivamente viajados: unión de los rangos start/end de los lugares visitados.
+// Evita contar días del calendario en que no se viajó y tampoco duplica solapes.
+function traveledDays(tracker){
+  tracker = tracker || t();
+  if(!tracker) return 0;
+  const today = todayStr();
+  const ranges = visitedPlaces(tracker).filter(p => p.start && p.start <= today).map(p => {
+    let end = p.end && p.end >= p.start ? p.end : today;
+    if(end > today) end = today;
+    return {start:p.start, end};
+  }).filter(r => r.start <= r.end);
+  const days = new Set();
+  ranges.forEach(r => {
+    const d = new Date(r.start + 'T12:00:00');
+    const last = new Date(r.end + 'T12:00:00');
+    while(d <= last && days.size < 1000){
+      days.add(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
+      d.setDate(d.getDate() + 1);
+    }
+  });
+  return days.size;
 }
 function currentStop(tracker){
   tracker = tracker || t();
@@ -1658,7 +1695,8 @@ function renderRoute(){
   const tr = t(); if(!tr) return;
   const stats = document.getElementById('routeStats');
   const legsWrap = document.getElementById('routeLegs');
-  const itinerary = visitedPlaces(tr).filter(p => p.lat != null && p.lon != null);
+  const visited = visitedPlaces(tr);
+  const itinerary = visited.filter(p => p.lat != null && p.lon != null);
   let straight = 0, byRoad = 0;
   const legs = [];
   for(let i = 1; i < itinerary.length; i++){
@@ -1669,7 +1707,7 @@ function renderRoute(){
     legs.push({a, b, km, rk: roadKm(km)});
   }
   stats.innerHTML = `
-    <div class="route-stat"><div class="num">${itinerary.length}</div><div class="label">Destinos</div></div>
+    <div class="route-stat"><div class="num">${visited.length}</div><div class="label">Paradas</div></div>
     <div class="route-stat"><div class="num">${Math.round(byRoad).toLocaleString('es-AR')} km</div><div class="label">Recorrido total (ruta estimada)</div></div>
     <div class="route-stat"><div class="num">${Math.round(straight).toLocaleString('es-AR')} km</div><div class="label">En línea recta</div></div>
   `;
@@ -1841,10 +1879,12 @@ function renderDashboard(){
   const today = new Date(); today.setHours(0,0,0,0);
   const startDate = new Date((tr.startDate || todayStr()) + 'T00:00:00');
   const diffDays = Math.round((today - startDate) / 86400000);
-  const dayNum = Math.max(diffDays + 1, 1);
+  const dayNum = Math.max(traveledDays(tr) || diffDays + 1, 1);
   const monthsElapsed = Math.max(1, Math.ceil(dayNum / 30.44));
-  document.getElementById('dashAvgDay').textContent = fmtCur(fromMain(totalMain/dayNum, cur, tr), cur, tr);
-  document.getElementById('dashAvgMonth').textContent = fmtCur(fromMain(totalMain/monthsElapsed, cur, tr), cur, tr);
+  const avgMain = averageMain(list, tr);
+  document.getElementById('dashAvgDay').textContent = fmtCur(fromMain(avgMain/dayNum, cur, tr), cur, tr);
+  document.getElementById('dashAvgMonth').textContent = fmtCur(fromMain(avgMain/monthsElapsed, cur, tr), cur, tr);
+  document.getElementById('dashAvgDetail').textContent = `Se cuentan ${fmtCur(fromMain(avgMain,cur,tr),cur,tr)} en ${dayNum} ${dayNum === 1 ? 'día viajado' : 'días viajados'}.`;
 
   const placeTotals = {}, catTotals = {};
   list.forEach(e => {
@@ -2477,9 +2517,10 @@ document.getElementById('modalConfirm').addEventListener('click', () => {
 document.getElementById('expenseForm').addEventListener('submit', e => {
   e.preventDefault();
   const tr = t(); if(!tr) return;
+  const date = document.getElementById('fDate').value;
   const entry = {
     id: 'exp-' + Date.now(),
-    date: document.getElementById('fDate').value,
+    date,
     placeId: document.getElementById('fPlace').value,
     category: document.getElementById('fCategory').value,
     amount: Number(document.getElementById('fAmount').value),
@@ -2488,7 +2529,8 @@ document.getElementById('expenseForm').addEventListener('submit', e => {
   };
   tr.expenses.push(entry);
   e.target.reset();
-  document.getElementById('fDate').value = todayStr();
+  // Conservá la fecha elegida para seguir cargando gastos del mismo mes.
+  document.getElementById('fDate').value = date;
   document.getElementById('fCurrency').value = tr.primaryCurrency;
   renderAll();
   saveAll();
